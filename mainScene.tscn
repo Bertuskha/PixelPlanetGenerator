@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://bgstbl3qgvob7"]
+[gd_scene load_steps=9 format=3 uid="uid://bgstbl3qgvob7"]
 
-[ext_resource type="Shader" path="res://pixelPlanetGenerator.gdshader" id="1_tdc7r"]
+[ext_resource type="Shader" uid="uid://hb54elvstkqb" path="res://pixelPlanetGenerator.gdshader" id="1_tdc7r"]
 [ext_resource type="Texture2D" uid="uid://btsiut2npo1yn" path="res://icon.svg" id="2_o5a6t"]
-[ext_resource type="Shader" path="res://noiseGenerator.gdshader" id="3_smt0y"]
+[ext_resource type="Shader" uid="uid://bkp4k5kfyj6uh" path="res://pixelPlanetClean.gdshader" id="3_6mfv6"]
+[ext_resource type="Shader" uid="uid://b0l1im4nfcut1" path="res://noiseGenerator.gdshader" id="3_smt0y"]
 [ext_resource type="Texture2D" uid="uid://cwr2sum8nc65p" path="res://Godot_icon.svg" id="4_em1aw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4s7f8"]
@@ -12,6 +13,9 @@ shader_parameter/radius = 0.95
 shader_parameter/pixel_size = 0.01
 shader_parameter/cell_amount = 6
 shader_parameter/period = Vector3(10, 10, 10)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2qqqv"]
+shader = ExtResource("3_6mfv6")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_43xm5"]
 shader = ExtResource("3_smt0y")
@@ -27,6 +31,12 @@ zoom = Vector2(5, 5)
 [node name="Planet" type="Sprite2D" parent="."]
 material = SubResource("ShaderMaterial_4s7f8")
 position = Vector2(-75, 0)
+scale = Vector2(1.01563, 1.01563)
+texture = ExtResource("2_o5a6t")
+
+[node name="Planet2" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_2qqqv")
+position = Vector2(228, 0)
 scale = Vector2(1.01563, 1.01563)
 texture = ExtResource("2_o5a6t")
 
